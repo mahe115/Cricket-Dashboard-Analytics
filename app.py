@@ -14,6 +14,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from pages import home, live_matches, top_stats, sql_queries, crud_operations
 from utils.db_connection import init_database, check_db_connection
 from utils.api_utils import check_api_connection
+from utils.api_config import get_api_key
 
 # Configure Streamlit page
 st.set_page_config(
@@ -321,8 +322,9 @@ def main():
             """, unsafe_allow_html=True)
 
         # API Status
-        api_status = check_api_connection()
-        if api_status:
+        if not get_api_key():
+            st.info("Live API not configured. Set RAPIDAPI_KEY to enable live scores and player search. SQL and CRUD pages remain available.")
+        elif check_api_connection():
             st.markdown("""
             <div class="connection-status">
                 <span class="status-connected">✅ API Connected</span>

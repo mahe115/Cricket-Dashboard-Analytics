@@ -1,0 +1,23 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Virtual environments
+.venv/
+venv/
+env/
+criccbuzz_env/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

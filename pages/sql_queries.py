@@ -1,6 +1,6 @@
 """
 SQL Analytics Page - Interactive Cricket Data Analytics
-Execute 25+ SQL queries with progressive difficulty levels
+Execute 23 SQL queries with progressive difficulty levels
 """
 
 import streamlit as st
@@ -271,7 +271,7 @@ def insert_comprehensive_sample_data(cursor):
 def show():
     """Display the SQL analytics page"""
     st.markdown("## 🔍 SQL Analytics")
-    st.markdown("Practice SQL with 25+ cricket-themed queries across three difficulty levels")
+    st.markdown("Practice SQL with 23 cricket-themed queries across three difficulty levels")
 
     # Initialize database on first run
     if st.button("🔄 Initialize Sample Database", help="Click to set up sample data for queries"):
@@ -302,7 +302,7 @@ def display_query_selector():
     # Query selection
     st.markdown("### Select a Query")
     selected_query_name = st.selectbox(
-        "Choose from 25 SQL practice queries:",
+        "Choose from 23 SQL practice queries:",
         options=list(query_options.keys()),
         index=0,
         key="query_selector"
@@ -423,7 +423,7 @@ def get_difficulty_badge(difficulty):
     return badges.get(difficulty, "⚪ Unknown")
 
 def get_all_queries():
-    """Return all 25 SQL queries with metadata"""
+    """Return all 23 SQL queries with metadata"""
     return [
         # BEGINNER LEVEL (Questions 1-8)
         {
@@ -592,7 +592,7 @@ GROUP BY t.team_id, t.team_name
 ORDER BY avg_batting_average DESC;"""
         },
 
-        # ADVANCED LEVEL (Questions 17-25)
+        # ADVANCED LEVEL (Questions 17-23)
         {
             "title": "Toss advantage analysis",
             "difficulty": "Advanced",
@@ -726,7 +726,7 @@ def display_about_section():
 
     with col3:
         st.markdown("""
-        #### 🔴 Advanced (9 queries)
+        #### 🔴 Advanced (7 queries)
         - Statistical calculations
         - Complex aggregations
         - Performance analysis
@@ -738,7 +738,7 @@ def display_about_section():
     st.info("""
     **Step-by-step Guide:**
     1. **Initialize Database** - Click the 'Initialize Sample Database' button first
-    2. **Select a Query** - Choose from 25 practice queries using the dropdown
+    2. **Select a Query** - Choose from 23 practice queries using the dropdown
     3. **Review the Question** - Read the description to understand the query goal
     4. **Execute** - Click "Execute Query" to run against the sample cricket database
     5. **Analyze Results** - Review the output table and statistics
