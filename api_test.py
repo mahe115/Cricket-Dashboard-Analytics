@@ -1,6 +1,7 @@
 import streamlit as st
 import requests
 import json
+from utils.api_config import BASE_URL, get_api_headers
 
 def show_api_test():
     st.title("🧪 API Testing & Debugging")
@@ -35,14 +36,14 @@ def show_api_test():
 def quick_test():
     st.markdown("### 🚀 Quick API Test")
 
-    headers = {
-        "X-RapidAPI-Key": "f0beadeebbmsh58a7273cdf0621bp1187dejsnc7cb81759c22",
-        "X-RapidAPI-Host": "cricbuzz-cricket.p.rapidapi.com"
-    }
+    headers = get_api_headers()
+    if not headers:
+        st.warning("Configure RAPIDAPI_KEY in your environment or Streamlit secrets before testing.")
+        return
 
     try:
         response = requests.get(
-            "https://cricbuzz-cricket.p.rapidapi.com/matches/v1/live",
+            f"{BASE_URL}/matches/v1/live",
             headers=headers,
             timeout=5
         )
@@ -76,18 +77,18 @@ def quick_test():
     except requests.exceptions.Timeout:
         st.error("⏱️ Request timeout")
     except Exception as e:
-        st.error(f"💥 Error: {str(e)}")
+        st.error("💥 API request failed. Check your connection and configuration.")
 
 def test_endpoint(endpoint):
     st.markdown(f"### Testing: {endpoint}")
 
-    headers = {
-        "X-RapidAPI-Key": "f0beadeebbmsh58a7273cdf0621bp1187dejsnc7cb81759c22",
-        "X-RapidAPI-Host": "cricbuzz-cricket.p.rapidapi.com"
-    }
+    headers = get_api_headers()
+    if not headers:
+        st.warning("Configure RAPIDAPI_KEY in your environment or Streamlit secrets before testing.")
+        return
 
     try:
-        url = f"https://cricbuzz-cricket.p.rapidapi.com/{endpoint}"
+        url = f"{BASE_URL}/{endpoint}"
         response = requests.get(url, headers=headers, timeout=5)
 
         col1, col2 = st.columns(2)
@@ -102,7 +103,7 @@ def test_endpoint(endpoint):
             st.error(f"❌ Failed: {response.status_code}")
 
     except Exception as e:
-        st.error(f"Error: {str(e)}")
+        st.error("API request failed. Check your connection and configuration.")
 
 def test_internet():
     st.markdown("### 🌐 Internet Test")

@@ -49,7 +49,7 @@ def show():
         ### 🔧 Advanced Tools
 
         #### 🔍 SQL Analytics
-        - 25+ pre-built SQL queries 
+        - 23 pre-built SQL queries 
         - Beginner to advanced difficulty levels
         - Interactive query execution
         - Export results as CSV
@@ -138,7 +138,7 @@ def show():
 
     1. **🏏 Live Scores** - Start here to explore real-time cricket matches
     2. **📊 Player Stats** - Search and analyze individual player performance  
-    3. **🔍 SQL Analytics** - Practice SQL with 25+ cricket-themed queries
+    3. **🔍 SQL Analytics** - Practice SQL with 23 cricket-themed queries
     4. **⚙️ CRUD Operations** - Manage player database records
 
     **Connection Status** (shown in sidebar):

@@ -14,36 +14,34 @@ from typing import Dict, List, Optional, Any
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# API Configuration
-RAPIDAPI_KEY = "538fc6096emsh215a5dce8b84e2ap1b95fbjsn1da85654f96d"
-RAPIDAPI_HOST = "cricbuzz-cricket.p.rapidapi.com"
-BASE_URL = "https://cricbuzz-cricket.p.rapidapi.com"
-
-# Headers for API requests
-HEADERS = {
-    "X-RapidAPI-Key": RAPIDAPI_KEY,
-    "X-RapidAPI-Host": RAPIDAPI_HOST
-}
+from utils.api_config import BASE_URL, get_api_headers
 
 def check_api_connection():
     """Check if Cricbuzz API is accessible"""
+    headers = get_api_headers()
+    if not headers:
+        return False
     try:
         url = f"{BASE_URL}/matches/v1/recent"
-        response = requests.get(url, headers=HEADERS, timeout=10)
+        response = requests.get(url, headers=headers, timeout=10)
         return response.status_code == 200
     except Exception as e:
-        logger.error(f"API connection check failed: {e}")
+        logger.error("API connection check failed: %s", type(e).__name__)
         return False
 
 def make_api_request(endpoint: str, params: Dict = None) -> Optional[Dict]:
     """Make a request to Cricbuzz API with error handling"""
+    headers = get_api_headers()
+    if not headers:
+        logger.warning("RapidAPI key is not configured. Configure RAPIDAPI_KEY to load live data.")
+        return None
     try:
         url = f"{BASE_URL}/{endpoint}"
 
         # Add delay to avoid rate limiting
         time.sleep(0.3)
 
-        response = requests.get(url, headers=HEADERS, params=params, timeout=15)
+        response = requests.get(url, headers=headers, params=params, timeout=15)
 
         if response.status_code == 200:
             return response.json()
@@ -55,13 +53,13 @@ def make_api_request(endpoint: str, params: Dict = None) -> Optional[Dict]:
         logger.error(f"API request timeout for endpoint: {endpoint}")
         return None
     except requests.exceptions.RequestException as e:
-        logger.error(f"API request error for {endpoint}: {e}")
+        logger.error("API request failed for %s (%s)", endpoint, type(e).__name__)
         return None
     except json.JSONDecodeError as e:
         logger.error(f"JSON decode error for {endpoint}: {e}")
         return None
     except Exception as e:
-        logger.error(f"Unexpected error for {endpoint}: {e}")
+        logger.error("Unexpected API error for %s (%s)", endpoint, type(e).__name__)
         return None
 
 def get_recent_matches() -> Optional[List[Dict]]:

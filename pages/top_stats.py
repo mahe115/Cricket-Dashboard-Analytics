@@ -4,22 +4,18 @@ import requests
 import time
 from typing import List, Dict, Optional
 
-# API Configuration
-RAPIDAPI_KEY = "538fc6096emsh215a5dce8b84e2ap1b95fbjsn1da85654f96d"
-RAPIDAPI_HOST = "cricbuzz-cricket.p.rapidapi.com"
-BASE_URL = "https://cricbuzz-cricket.p.rapidapi.com"
-
-HEADERS = {
-    "X-RapidAPI-Key": RAPIDAPI_KEY,
-    "X-RapidAPI-Host": RAPIDAPI_HOST
-}
+from utils.api_config import BASE_URL, get_api_headers
 
 def search_player_api(player_name: str) -> Optional[List[Dict]]:
+    headers = get_api_headers()
+    if not headers:
+        st.warning("Configure RAPIDAPI_KEY in your environment or Streamlit secrets to search players.")
+        return None
     try:
         url = f"{BASE_URL}/stats/v1/player/search"
         params = {"plrN": player_name}
         time.sleep(1.0)  # Delay to avoid rate limiting
-        response = requests.get(url, headers=HEADERS, params=params, timeout=15)
+        response = requests.get(url, headers=headers, params=params, timeout=15)
         if response.status_code == 200:
             data = response.json()
             players = data.get('player', [])
@@ -31,7 +27,7 @@ def search_player_api(player_name: str) -> Optional[List[Dict]]:
             st.error(f"API request failed with status {response.status_code}")
             return None
     except Exception as e:
-        st.error(f"Network or API error occurred: {e}")
+        st.error("Network or API error occurred. Please try again.")
         return None
 
 def show():
